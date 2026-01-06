@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
+<title>シューティングゲーム</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  background: #000;
+  font-family: monospace;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  cursor: none;
+}
+
+.mobile-controls {
+  position: fixed;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  display: none;
+  pointer-events: none;
+}
+
+.dpad {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  width: 120px;
+  height: 120px;
+  pointer-events: auto;
+}
+
+.dpad-btn {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.3);
+  border: 2px solid #fff;
+  border-radius: 5px;
+  touch-action: none;
+}
+
+.dpad-btn.active {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.dpad-btn[data-dir="up"] {
+  top: 0;
+  left: 40px;
+}
+
+.dpad-btn[data-dir="down"] {
+  bottom: 0;
+  left: 40px;
+}
+
+.dpad-btn[data-dir="left"] {
+  top: 40px;
+  left: 0;
+}
+
+.dpad-btn[data-dir="right"] {
+  top: 40px;
+  right: 0;
+}
+
+.shoot-btn {
+  position: absolute;
+  bottom: 40px;
+  right: 40px;
+  width: 80px;
+  height: 80px;
+  background: rgba(255, 0, 0, 0.5);
+  border: 3px solid #f00;
+  border-radius: 50%;
+  pointer-events: auto;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #fff;
+  font-weight: bold;
+}
+
+.shoot-btn.active {
+  background: rgba(255, 0, 0, 0.9);
+}
+
+@media (max-width: 768px) {
+  .mobile-controls {
+    display: block;
+  }
+}
+</style>
+</head>
+<body>
+<canvas id="gameCanvas"></canvas>
+
+<div class="mobile-controls">
+  <div class="dpad">
+    <div class="dpad-btn" data-dir="up"></div>
+    <div class="dpad-btn" data-dir="down"></div>
+    <div class="dpad-btn" data-dir="left"></div>
+    <div class="dpad-btn" data-dir="right"></div>
+  </div>
+  <div class="shoot-btn" id="shootBtn">FIRE</div>
+</div>
+
+<!-- 音声ファイル -->
+<audio id="seShoot" src="sound/発射.mp3" preload="auto"></audio>
+  <audio id="seHit" src="sound/hit.mp3" preload="auto"></audio>
+  <audio id="seHitPlayer" src="sound/攻撃2.mp3" preload="auto"></audio>
+  <audio id="bgmGame" src="sound/ゲーム.mp3" preload="auto" loop></audio>
+  <audio id="bgmTitle" src="sound/タイトル.mp3" preload="auto" loop></audio>
+  <audio id="seClick" src="sound/クリック.mp3" preload="auto"></audio>
+  <audio id="seStage" src="sound/ステージ.mp3" preload="auto"></audio>
+  <audio id="seGameover" src="sound/ゲームオーバー.mp3" preload="auto"></audio>
+  <audio id="seClear" src="sound/ゲームクリア.mp3" preload="auto"></audio>
+  <audio id="seHeal" src="sound/回復.mp3" preload="auto"></audio>
+  <audio id="seSpeed" src="sound/移動速度.mp3" preload="auto"></audio>
+  <audio id="seAtkUp" src="sound/攻撃力アップ.mp3" preload="auto"></audio>
+  <audio id="seBarrier" src="sound/バリア.mp3" preload="auto"></audio>
+  <audio id="seCake" src="sound/ケーキ.mp3" preload="auto"></audio>
+  <audio id="seCarrot" src="sound/にんじん.mp3" preload="auto"></audio>
+  <audio id="bgmBoss"    src="sound/ボス戦.mp3" preload="auto" loop></audio>
+  <audio id="seAllyM" src="sound/男セリフ.mp3" preload="auto"></audio>
+  <audio id="seAllyF" src="sound/女セリフ.mp3" preload="auto"></audio>
+  <audio id="seAllyMDead" src="sound/男負け.mp3" preload="auto"></audio>
+  <audio id="seAllyFDead" src="sound/女負け.mp3" preload="auto"></audio>
+
+
+<script src="js/game.js"></script>
+</body>
+</html>
